@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adivinanza Gatera</title>
+  <style>
+    body {
+      background-color: #fff8f0;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .contenedor {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      text-align: center;
+      max-width: 800px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .contenido {
+      max-width: 400px;
+      flex: 1 1 300px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #d62828;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.3rem;
+      color: #333;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 1.1rem;
+      border: 2px solid #d62828;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 300px;
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      margin-top: 10px;
+      background-color: #d62828;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #a61b1b;
+    }
+
+    .gato-img {
+      max-width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    #respuesta {
+      font-size: 2rem;
+      color: #d62828;
+      margin-bottom: 10px;
+    }
+
+    @media screen and (max-width: 600px) {
+      .contenedor {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .gato-img {
+        width: 100%;
+        max-width: 250px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <div class="contenido">
+      <h1 id="texto1">Si adivinas me debes un beso</h1>
+      <p id="texto">Es una fruta, roja por dentro, verde por fuera y sabe a sandía ¿Qué es?🤔</p>
+
+      <input type="text" id="entrada" placeholder="Tu respuesta...">
+      <br>
+      <button onclick="responder()">Enviar</button>
+
+      <p id="respuesta"></p>
+    </div>
+
+    <!-- Imagen inicial y final -->
+    <img id="gato" class="gato-img" src="https://ih1.redbubble.net/image.3373697810.2607/mo,small,flatlay,product_square,600x600.jpg" alt="Gato feliz">
+    <img id="gato2" class="gato-img" src="https://ih1.redbubble.net/image.5427818235.3481/mo,small,flatlay,product_square,600x600.jpg" alt="Gato feliz 2" style="display: none;">
+  </div>
+
+  <script>
+    function responder() {
+      const input = document.getElementById('entrada');
+      const button = document.querySelector('button');
+      const gato = document.getElementById('gato');
+      const gato2 = document.getElementById('gato2');
+      const texto1 = document.getElementById('texto1');
+      const respuesta = document.getElementById('respuesta');
+      const texto = document.getElementById('texto');
+
+      if (input.value.trim() !== '') {
+        respuesta.innerText = '¡Felicitaciones! Sabía que lo harías';
+
+        input.style.display = 'none';
+        button.style.display = 'none';
+        gato.style.display = 'none';
+        texto.style.display = 'none';
+        texto1.style.display = 'none';
+        gato2.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
